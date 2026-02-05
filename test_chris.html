@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER FOURRURE - Édition Limitée</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Text:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --noir: #1a1a1a;
+            --or: #d4af37;
+            --gris: #f5f5f5;
+            --blanc: #ffffff;
+            --accent: #8b7355;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--noir);
+            background: var(--blanc);
+        }
+
+        /* Navigation Latérale Fixe */
+        .side-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 80px;
+            height: 100vh;
+            background: var(--noir);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            z-index: 1000;
+        }
+
+        .logo-vertical {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            color: var(--or);
+            writing-mode: vertical-rl;
+            letter-spacing: 3px;
+            margin-bottom: auto;
+        }
+
+        .nav-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: auto;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--or);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-icon:hover {
+            background: var(--or);
+            color: var(--noir);
+            transform: scale(1.1);
+        }
+
+        /* Layout Principal Asymétrique */
+        .main-content {
+            margin-left: 80px;
+        }
+
+        /* Hero Split Screen */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            min-height: 100vh;
+        }
+
+        .hero-left {
+            background: var(--noir);
+            color: var(--blanc);
+            padding: 6rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-left::before {
+            content: '01';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-subtitle {
+            color: var(--or);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--or);
+            color: var(--noir);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+
+        .hero-cta:hover {
+            background: var(--blanc);
+            transform: translateX(10px);
+        }
+
+        .hero-right {
+            background: linear-gradient(135deg, #d4af37 0%, #8b7355 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 15rem;
+            color: rgba(255,255,255,0.1);
+            line-height: 1;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--blanc);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--or), transparent);
+            animation: scrollAnim 2s infinite;
+        }
+
+        /* Section Bento Grid */
+        .bento-section {
+            padding: 4rem 0;
+            background: var(--blanc);
+        }
+
+        .bento-grid {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 400px);
+            gap: 1.5rem;
+        }
+
+        .bento-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .bento-item:hover {
+            z-index: 10;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Toutes les cartes ont la même taille maintenant */
+
+        .bento-bg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .bento-bg.gold {
+            background: linear-gradient(135deg, #d4af37, #c49b2d);
+        }
+
+        .bento-bg.brown {
+            background: linear-gradient(135deg, #8b7355, #6b5745);
+        }
+
+        .bento-bg.dark {
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+        }
+
+        .bento-bg.light {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+        }
+
+        .bento-bg.accent {
+            background: linear-gradient(135deg, #a68a6a, #8b7355);
+        }
+
+        .bento-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: var(--blanc);
+            background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+        }
+
+        .bento-item.light .bento-content {
+            color: var(--noir);
+        }
+
+        .bento-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1rem;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .bento-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .bento-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Section Full Width Image + Text */
+        .full-width-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+        }
+
+        .full-width-image {
+            background: linear-gradient(135deg, #8b7355, #d4af37);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .full-width-image-text {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 12rem;
+            color: rgba(255,255,255,0.15);
+            transform: rotate(-5deg);
+        }
+
+        .full-width-content {
+            padding: 6rem 5rem;
+            background: var(--gris);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1rem;
+            color: var(--or);
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+        }
+
+        .section-heading {
+            font-family: 'Crimson Text', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Horizontal Scroll Gallery */
+        .horizontal-scroll {
+            padding: 6rem 0;
+            background: var(--noir);
+            overflow: hidden;
+        }
+
+        .scroll-header {
+            padding: 0 5%;
+            margin-bottom: 3rem;
+        }
+
+        .scroll-header h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 4rem;
+            color: var(--blanc);
+            font-weight: 700;
+        }
+
+        .scroll-container {
+            display: flex;
+            gap: 2rem;
+            padding: 0 5%;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-item {
+            min-width: 400px;
+            height: 500px;
+            background: var(--gris);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .scroll-item:nth-child(1) {
+            background: linear-gradient(135deg, #d4af37, #c49b2d);
+        }
+
+        .scroll-item:nth-child(2) {
+            background: linear-gradient(135deg, #8b7355, #6b5745);
+        }
+
+        .scroll-item:nth-child(3) {
+            background: linear-gradient(135deg, #a68a6a, #8b7355);
+        }
+
+        .scroll-item:nth-child(4) {
+            background: linear-gradient(135deg, #d4af37, #8b7355);
+        }
+
+        .scroll-item:nth-child(5) {
+            background: linear-gradient(135deg, #6b5745, #4a3f35);
+        }
+
+        .scroll-item-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.😎, transparent);
+            color: var(--blanc);
+        }
+
+        .scroll-item-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .scroll-item-price {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            color: var(--or);
+        }
+
+        /* Magazine Layout Section */
+        .magazine-section {
+            padding: 6rem 5%;
+            background: var(--blanc);
+        }
+
+        .magazine-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            grid-template-rows: auto auto;
+            gap: 3rem;
+        }
+
+        .magazine-text {
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 3rem;
+        }
+
+        .magazine-text h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1;
+        }
+
+        .magazine-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .magazine-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            border-left: 3px solid var(--or);
+            padding-left: 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--or);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .magazine-image-large {
+            height: 500px;
+            background: linear-gradient(135deg, #d4af37, #8b7355);
+        }
+
+        .magazine-image-small {
+            height: 300px;
+            background: linear-gradient(135deg, #8b7355, #6b5745);
+        }
+
+        /* Footer Asymétrique */
+        .footer {
+            background: var(--noir);
+            color: var(--blanc);
+            padding: 6rem 5%;
+        }
+
+        .footer-grid {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: var(--or);
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--or);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--or);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--or);
+            color: var(--noir);
+        }
+
+        .footer-section h4 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            color: var(--or);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--or);
+            padding-left: 5px;
+        }
+
+        .footer-newsletter input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--blanc);
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .footer-newsletter input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-newsletter button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--or);
+            border: none;
+            color: var(--noir);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .footer-newsletter button:hover {
+            background: var(--blanc);
+        }
+
+        .footer-bottom {
+            max-width: 1600px;
+            margin: 3rem auto 0;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.5;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes scrollAnim {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(20px); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (min-width: 2000px) {
+            .bento-grid {
+                max-width: 2200px;
+                grid-template-rows: repeat(2, 450px);
+            }
+
+            .bento-title {
+                font-size: 2.2rem;
+            }
+
+            .bento-desc {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+
+            .magazine-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .magazine-text {
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .side-nav {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .full-width-section {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll-item {
+                min-width: 300px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Latérale -->
+    <nav class="side-nav">
+        <div class="logo-vertical">ATELIER</div>
+        <div class="nav-icons">
+            <a href="#hero" class="nav-icon">↑</a>
+            <a href="#collection" class="nav-icon">◆</a>
+            <a href="#story" class="nav-icon">◇</a>
+            <a href="#contact" class="nav-icon">✉</a>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <main class="main-content">
+        
+        <!-- Hero Split -->
+        <section class="hero-split" id="hero">
+            <div class="hero-left">
+                <p class="hero-subtitle">Collection Hiver 2026</p>
+                <h1 class="hero-title">L'Art de la Fourrure Réinventé</h1>
+                <p class="hero-description">
+                    Chaque pièce est une déclaration. Un mélange audacieux de tradition artisanale 
+                    et de vision contemporaine. Découvrez notre édition limitée.
+                </p>
+                <a href="#collection" class="hero-cta">EXPLORER LA COLLECTION</a>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image-overlay">LUXE</div>
+                <div class="scroll-indicator">
+                    <span>SCROLL</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Grid Collection -->
+        <section class="bento-section" id="collection">
+            <div class="bento-grid">
+                <!-- Toutes les cartes ont maintenant la même taille -->
+                <div class="bento-item">
+                    <div class="bento-bg gold"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">01</div>
+                        <h3 class="bento-title">Collection Signature</h3>
+                        <p class="bento-desc">Pièces iconiques qui définissent notre vision du luxe moderne</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg brown"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">02</div>
+                        <h3 class="bento-title">Vison Premium</h3>
+                        <p class="bento-desc">Douceur exceptionnelle</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg dark"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">03</div>
+                        <h3 class="bento-title">Édition Noir</h3>
+                        <p class="bento-desc">Élégance intemporelle</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg accent"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">04</div>
+                        <h3 class="bento-title">Renard</h3>
+                        <p class="bento-desc">Volume et chaleur</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg light"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">05</div>
+                        <h3 class="bento-title">Chinchilla</h3>
+                        <p class="bento-desc">Légèreté absolue</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg gold"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">06</div>
+                        <h3 class="bento-title">Collection Capsule</h3>
+                        <p class="bento-desc">Séries limitées disponibles sur commande</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg brown"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">07</div>
+                        <h3 class="bento-title">Zibeline</h3>
+                        <p class="bento-desc">Noblesse et raffinement</p>
+                    </div>
+                </div>
+
+                <div class="bento-item">
+                    <div class="bento-bg accent"></div>
+                    <div class="bento-content">
+                        <div class="bento-number">08</div>
+                        <h3 class="bento-title">Lynx</h3>
+                        <p class="bento-desc">Motifs naturels uniques</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Width Section -->
+        <section class="full-width-section" id="story">
+            <div class="full-width-content">
+                <div class="section-number">— 02 NOTRE HISTOIRE</div>
+                <h2 class="section-heading">Savoir-Faire & Excellence</h2>
+                <p class="section-text">
+                    Depuis trois générations, notre atelier perpétue l'art ancestral de la fourrure 
+                    avec une approche résolument contemporaine.
+                </p>
+                <p class="section-text">
+                    Chaque création naît d'une collaboration étroite entre nos maîtres artisans et 
+                    nos designers, fusionnant technique traditionnelle et vision moderne.
+                </p>
+                <p class="section-text">
+                    Notre engagement envers la qualité absolue guide chaque étape, de la sélection 
+                    rigoureuse des matières premières à la finition méticuleuse de chaque pièce.
+                </p>
+            </div>
+            <div class="full-width-image">
+                <div class="full-width-image-text">ART</div>
+            </div>
+        </section>
+
+        <!-- Horizontal Scroll Gallery -->
+        <section class="horizontal-scroll">
+            <div class="scroll-header">
+                <h2>Pièces d'Exception</h2>
+            </div>
+            <div class="scroll-container">
+                <div class="scroll-item">
+                    <div class="scroll-item-content">
+                        <h3 class="scroll-item-title">Manteau Vison Noir</h3>
+                        <p class="scroll-item-price">SUR MESURE</p>
+                    </div>
+                </div>
+                <div class="scroll-item">
+                    <div class="scroll-item-content">
+                        <h3 class="scroll-item-title">Cape Chinchilla</h3>
+                        <p class="scroll-item-price">ÉDITION LIMITÉE</p>
+                    </div>
+                </div>
+                <div class="scroll-item">
+                    <div class="scroll-item-content">
+                        <h3 class="scroll-item-title">Veste Renard Arctique</h3>
+                        <p class="scroll-item-price">COLLECTION 2026</p>
+                    </div>
+                </div>
+                <div class="scroll-item">
+                    <div class="scroll-item-content">
+                        <h3 class="scroll-item-title">Étole Zibeline</h3>
+                        <p class="scroll-item-price">PIÈCE UNIQUE</p>
+                    </div>
+                </div>
+                <div class="scroll-item">
+                    <div class="scroll-item-content">
+                        <h3 class="scroll-item-title">Manteau Lynx</h3>
+                        <p class="scroll-item-price">SIGNATURE</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Magazine Layout -->
+        <section class="magazine-section">
+            <div class="magazine-grid">
+                <div class="magazine-text">
+                    <h2>L'Excellence en Chiffres</h2>
+                    <p>
+                        Notre engagement envers la qualité se reflète dans chaque aspect de notre travail. 
+                        Des matières premières soigneusement sélectionnées aux finitions impeccables.
+                    </p>
+                    <div class="magazine-stats">
+                        <div class="stat">
+                            <div class="stat-number">75+</div>
+                            <div class="stat-label">Années d'Expertise</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Fait Main</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50</div>
+                            <div class="stat-label">Pièces/An</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Qualité</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="magazine-image-large"></div>
+                <div class="magazine-image-small"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">ATELIER FOURRURE</div>
+                <p class="footer-text">
+                    L'excellence artisanale au service du luxe contemporain. 
+                    Créations sur mesure et éditions limitées depuis 1950.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn">f</a>
+                    <a href="#" class="social-btn">in</a>
+                    <a href="#" class="social-btn">◆</a>
+                    <a href="#" class="social-btn">P</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#collection">Collection</a></li>
+                    <li><a href="#story">Notre Histoire</a></li>
+                    <li><a href="#">Sur Mesure</a></li>
+                    <li><a href="#">Showroom</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Conseil Privé</a></li>
+                    <li><a href="#">Entretien</a></li>
+                    <li><a href="#">Restauration</a></li>
+                    <li><a href="#">Stockage</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-newsletter">
+                <h4>Newsletter</h4>
+                <input type="email" placeholder="Votre email">
+                <button>S'ABONNER</button>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Atelier Fourrure. Tous droits réservés.</p>
+            <p>Paris, France</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Horizontal scroll animation
+        const scrollContainer = document.querySelector('.scroll-container');
+        if (scrollContainer) {
+            let isScrolling = false;
+            
+            scrollContainer.addEventListener('mouseenter', () => {
+                isScrolling = true;
+                autoScroll();
+            });
+
+            scrollContainer.addEventListener('mouseleave', () => {
+                isScrolling = false;
+            });
+
+            function autoScroll() {
+                if (isScrolling && scrollContainer.scrollLeft < scrollContainer.scrollWidth - scrollContainer.clientWidth) {
+                    scrollContainer.scrollLeft += 1;
+                    requestAnimationFrame(autoScroll);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
+fonts.googleapis.com
